@@ -70,10 +70,11 @@ const ConfigScreen: React.FC<ConfigScreenProps> = ({ imageFile, onBack, onComple
     <div className="w-full max-w-[1440px] mx-auto p-4 md:p-8 lg:py-6 animate-fade-in">
       <div className="flex flex-col lg:flex-row gap-8 items-start h-full">
         {/* Left Column: Controls */}
-        <div className="w-full lg:w-[400px] flex flex-col gap-6 shrink-0 h-[calc(100vh-140px)] overflow-y-auto pr-2 custom-scrollbar pb-10">
+        <div className="w-full lg:w-[400px] flex flex-col gap-4 shrink-0 lg:h-[calc(100vh-140px)] relative">
           
-          {/* Grid Layout */}
-          <div className="bg-white dark:bg-[#1a2632] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+          <div className="flex-1 flex flex-col gap-4 overflow-y-auto pr-2 custom-scrollbar">
+            {/* Grid Layout */}
+            <div className="bg-white dark:bg-[#1a2632] p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
                <span className="material-symbols-outlined text-primary">grid_on</span>
                Bố cục lưới
@@ -157,15 +158,19 @@ const ConfigScreen: React.FC<ConfigScreenProps> = ({ imageFile, onBack, onComple
                </div>
              )}
           </div>
+          </div>
 
-          <button 
-            onClick={handleSplit}
-            disabled={isProcessing}
-            className="w-full bg-primary hover:bg-blue-600 text-white font-bold py-4 rounded-2xl shadow-xl shadow-primary/20 flex items-center justify-center gap-3 transition-all hover:-translate-y-1 disabled:opacity-50"
-          >
-            {isProcessing ? <span className="material-symbols-outlined animate-spin">sync</span> : <span className="material-symbols-outlined">auto_awesome</span>}
-            {isProcessing ? 'Đang xử lý...' : 'Cắt ảnh ngay'}
-          </button>
+          {/* Fixed Action Button */}
+          <div className="pt-2 pb-6 lg:pb-0 sticky bottom-0 bg-background-light dark:bg-background-dark z-20 shrink-0">
+            <button 
+              onClick={handleSplit}
+              disabled={isProcessing}
+              className="w-full bg-primary hover:bg-blue-600 text-white font-bold py-4 rounded-2xl shadow-xl shadow-primary/20 flex items-center justify-center gap-3 transition-all hover:-translate-y-1 disabled:opacity-50"
+            >
+              {isProcessing ? <span className="material-symbols-outlined animate-spin">sync</span> : <span className="material-symbols-outlined">auto_awesome</span>}
+              {isProcessing ? 'Đang xử lý...' : 'Cắt ảnh ngay'}
+            </button>
+          </div>
         </div>
 
         {/* Right Column: Preview */}
