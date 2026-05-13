@@ -1,5 +1,6 @@
 {
   "name": "Image Splitter Pro",
   "description": "A professional tool to split images into grid tiles for Instagram or web design.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": []
 }
